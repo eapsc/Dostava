@@ -18,6 +18,7 @@ class BiHInstance:
     vehicle_capacities: list[int]
     vehicle_fixed_costs: list[int]
     vehicle_speed_factors: list[float]        # multiplier on duration_min (1.0 = fastest)
+    vehicle_cost_per_km: list[float]          # cost per km per vehicle type (KM/km)
 
 
 def load_bih_instance(
@@ -50,6 +51,7 @@ def load_bih_instance(
     vehicle_capacities = [35, 35, 35, 24, 24, 16]
     vehicle_fixed_costs = [150, 150, 150, 75, 75, 50]
     vehicle_speed_factors = [1.25, 1.25, 1.25, 1.05, 1.05, 0.90]
+    vehicle_cost_per_km = [1.8, 1.8, 1.8, 1.1, 1.1, 0.7]
 
     # Site dependencies: depot allows all; ~30% of hubs restrict to vans only
     restricted_cities = {"Sižje", "Špionica", "Ljubače", "Gornje Dubrave"}
@@ -73,6 +75,7 @@ def load_bih_instance(
         vehicle_capacities=vehicle_capacities,
         vehicle_fixed_costs=vehicle_fixed_costs,
         vehicle_speed_factors=vehicle_speed_factors,
+        vehicle_cost_per_km=vehicle_cost_per_km,
     )
 
 
