@@ -1,0 +1,7 @@
+solver,instance,group,feasible,served,result_dist,bks_dist,gap_pct,bks_source,runtime_sec
+OR-Tools_GLS,C101,"C1 (clustered, narrow TW)",True,15/15,142.14,828.94,-82.85,Solomon BKS (SINTEF),15.02
+OR-Tools_GLS,C201,"C2 (clustered, wide TW)",True,15/15,133.36,591.56,-77.46,Solomon BKS (SINTEF),15.01
+OR-Tools_GLS,R101,"R1 (random, narrow TW)",True,15/15,384.89,1645.79,-76.61,Solomon BKS (SINTEF),15.0
+OR-Tools_GLS,R201,"R2 (random, wide TW)",True,15/15,248.91,1252.37,-80.12,Solomon BKS (SINTEF),15.0
+OR-Tools_GLS,RC101,"RC1 (mixed, narrow TW)",True,15/15,343.58,1696.95,-79.75,Solomon BKS (SINTEF),15.0
+OR-Tools_GLS,RC201,"RC2 (mixed, wide TW)",True,15/15,259.87,1406.94,-81.53,Solomon BKS (SINTEF),15.0

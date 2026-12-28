@@ -1,0 +1,4 @@
+model,status,feasible,served,distance_km,duration_min,violations
+NearestNeighbor+SiteFilter,HEURISTIC,True,24,1696.13,2340.9,0
+OR-Tools_NoSiteDep (checked vs SD),ROUTING_SUCCESS,False,24,904.57,1366.7,15
+Full_HVRPTW-SD,ROUTING_SUCCESS,True,24,988.45,1266.5,0
