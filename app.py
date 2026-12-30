@@ -7,10 +7,10 @@ from data import BiHInstance, load_bih_instance
 from sa_solver import SAConfig, solve_simulated_annealing
 from solver import solve_hvrptw_sd
 
-st.set_page_config(page_title="KN210 Projekat A", layout="wide")
+st.set_page_config(page_title="Distribucija robe", layout="wide")
 st.title("Distribucija robe po BiH")
 
-COLORS = ["red", "blue", "green", "purple", "orange", "darkred"]
+COLORS = ["red", "blue", "green", "purple", "orange", "yellow"]
 
 seed = int(st.sidebar.number_input("Seed", min_value=1, max_value=9999, value=42))
 time_limit = int(st.sidebar.slider("Limit (s)", min_value=3, max_value=60, value=15))
