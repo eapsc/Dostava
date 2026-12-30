@@ -13,7 +13,7 @@ class ValidationReport:
 
 def validate_solution(
     inst: BiHInstance,
-    routes: list[list[int]],  # each route: [0, c1, c2, ..., 0]
+    routes: list[list[int]],  
 ) -> ValidationReport:
     violations: list[str] = []
     total_distance_km = 0.0
