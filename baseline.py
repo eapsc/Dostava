@@ -11,7 +11,7 @@ def nearest_neighbor_baseline(inst: BiHInstance) -> list[list[int]]:
     unvisited = set(range(1, n))
     routes: list[list[int]] = [[] for _ in range(n_vehicles)]
 
-    # Assign restricted nodes first, then remaining nodes by nearest allowed vehicle
+    
     for v_idx in range(n_vehicles):
         load = 0
         t = float(inst.time_windows[0][0])
@@ -61,11 +61,11 @@ def nearest_neighbor_baseline(inst: BiHInstance) -> list[list[int]]:
 def run_ablations(seed: int = 42, out_csv: str = "ablation_results.csv") -> None:
     inst = load_bih_instance(seed=seed)
 
-    # 1. Baseline
+    
     nn_routes = nearest_neighbor_baseline(inst)
     nn_val = validate_solution(inst, nn_routes)
 
-    # 2. Ablation: no site dependencies (temporarily allow all vehicles)
+    
     orig_allowed = [list(x) for x in inst.allowed_vehicles]
     n_vehicles = len(inst.vehicle_names)
     inst.allowed_vehicles = [list(range(n_vehicles)) for _ in inst.names]
@@ -73,7 +73,7 @@ def run_ablations(seed: int = 42, out_csv: str = "ablation_results.csv") -> None
     inst.allowed_vehicles = orig_allowed
     no_sd_strict_val = validate_solution(inst, no_sd_res.routes)
 
-    # 3. Full HVRPTW-SD
+    
     full_res = solve_hvrptw_sd(inst, time_limit_sec=10, allow_drop_penalty=100_000_000)
 
     rows = [
