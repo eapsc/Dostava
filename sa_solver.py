@@ -117,7 +117,7 @@ def _initial_routes(inst: BiHInstance, rng: random.Random) -> list[list[int]]:
     remaining = list(range(1, n_customers + 1))
     rng.shuffle(remaining)
 
-    # First try feasible greedy insertion respecting site restrictions & capacity
+   
     for node in remaining:
         best_choice: tuple[float, int] | None = None
         for v_idx in range(n_vehicles):
@@ -169,7 +169,6 @@ def _neighbor(
     move = rng.random()
 
     if move < 0.45:
-        # Relocate one customer
         src = rng.choice(non_empty)
         src_pos = rng.randrange(len(new_routes[src]))
         node = new_routes[src].pop(src_pos)
@@ -179,14 +178,14 @@ def _neighbor(
         dst_pos = rng.randint(0, len(new_routes[dst]))
         new_routes[dst].insert(dst_pos, node)
     elif move < 0.80:
-        # Swap two customers (within or across routes)
+       
         r1 = rng.choice(non_empty)
         p1 = rng.randrange(len(new_routes[r1]))
         r2 = rng.choice(non_empty)
         p2 = rng.randrange(len(new_routes[r2]))
         new_routes[r1][p1], new_routes[r2][p2] = new_routes[r2][p2], new_routes[r1][p1]
     else:
-        # 2-opt segment reversal inside a route with >= 2 customers
+        
         eligible = [i for i in non_empty if len(new_routes[i]) >= 2]
         if eligible:
             r_idx = rng.choice(eligible)
