@@ -27,7 +27,6 @@ def solve_hvrptw_sd(
     manager = pywrapcp.RoutingIndexManager(n_nodes, n_vehicles, depot)
     routing = pywrapcp.RoutingModel(manager)
 
-    # 1. Per-vehicle travel+service time callbacks (no FORBIDDEN_ARC_COST inside time)
     service = inst.service_times
     allowed_per_node = inst.allowed_vehicles
     time_callbacks: list[int] = []
@@ -49,7 +48,6 @@ def solve_hvrptw_sd(
         routing.SetArcCostEvaluatorOfVehicle(cb_idx, v_idx)
         routing.SetFixedCostOfVehicle(int(inst.vehicle_fixed_costs[v_idx]), v_idx)
 
-    # 2. Capacity dimension
     def demand_cb(from_index: int) -> int:
         node = manager.IndexToNode(from_index)
         return int(inst.demands[node])
@@ -63,7 +61,6 @@ def solve_hvrptw_sd(
         "Capacity",
     )
 
-  # 3. Per-vehicle Time dimension (matches heterogeneous speed factors)
     time_dim_name = "Time"
     horizon = int(inst.time_windows[depot][1])
     routing.AddDimensionWithVehicleTransitAndCapacity(
@@ -75,7 +72,6 @@ def solve_hvrptw_sd(
     )
     time_dim = routing.GetDimensionOrDie(time_dim_name)
 
-    # 4. Customer time windows & site dependencies
     for node in range(1, n_nodes):
         idx = manager.NodeToIndex(node)
         earliest, latest = inst.time_windows[node]
@@ -89,7 +85,7 @@ def solve_hvrptw_sd(
         if allow_drop_penalty > 0:
             routing.AddDisjunction([idx], int(allow_drop_penalty))
 
-    # 5. Search parameters
+
     search_params = pywrapcp.DefaultRoutingSearchParameters()
     search_params.first_solution_strategy = (
         routing_enums_pb2.FirstSolutionStrategy.PARALLEL_CHEAPEST_INSERTION
